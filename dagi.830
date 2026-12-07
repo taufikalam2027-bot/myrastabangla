@@ -1,0 +1,1230 @@
+var Ot = "০১২৩৪৫৬৭৮৯"
+  , b = t => String(t).replace(/[0-9]/g, i => Ot[i])
+  , q = t => "৳" + b(Math.round(t).toLocaleString("en-IN"))
+  , mt = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
+  , tt = t => {
+    let[i,l] = t.split("-").map(Number);
+    return `${mt[l - 1]} ${b(i)}`
+}
+  , x = {
+    head: '"Anek Bangla", "Noto Sans Bengali", sans-serif',
+    disp: '"Baloo Da 2", "Anek Bangla", sans-serif',
+    hind: '"Hind Siliguri", "Anek Bangla", sans-serif',
+    paint: '"Galada", "Hind Siliguri", cursive',
+    mono: '"Share Tech Mono", monospace'
+}
+  , A = "#1c1712"
+  , P = "#c3161c"
+  , Ft = "#efe4c9"
+  , yt = ["#fff3b0", "#e2b33c", "#9a6a12", "#f5d36a"]
+  , st = {
+    gold: {
+        rim: yt,
+        band: "#130f0a",
+        bandInk: "#f6d470",
+        medal: ["#fff1a8", "#e9b938", "#8f6210"]
+    },
+    silver: {
+        rim: ["#ffffff", "#c9d1d7", "#7b868e", "#e6ebee"],
+        medal: ["#ffffff", "#c4ccd2", "#6f7a82"]
+    },
+    bronze: {
+        rim: ["#ffe0bf", "#d08a4c", "#7a4416", "#e9b07a"],
+        medal: ["#ffe2c4", "#cf8547", "#723f13"]
+    },
+    top10: {
+        medal: ["#ff6b6b", "#c3161c", "#6e0a0e"],
+        word: ["শীর্ষ", "দশ"]
+    },
+    listed: {}
+}
+  , kt = t => t === 1 ? "gold" : t === 2 ? "silver" : t === 3 ? "bronze" : t <= 10 ? "top10" : "listed"
+  , wt = t => t === 1 ? "দুই কাপ চা আর একটা বনরুটি" : t <= 3 ? "দুই কাপ চা" : "এক কাপ চা"
+  , Ht = t => {
+    let i = Math.max(1, Math.round(t / 60));
+    return i < 60 ? `${b(i)} মিনিট` : `${b(Math.floor(i / 60))} ঘণ্টা ${b(i % 60)} মিনিট`
+}
+;
+function Ut(t) {
+    if (!t)
+        return "";
+    let i = new Date(t + 6 * 36e5)
+      , l = a => String(a).padStart(2, "0");
+    return `'${l(i.getUTCFullYear() % 100)} ${l(i.getUTCMonth() + 1)} ${l(i.getUTCDate())}  ${l(i.getUTCHours())}:${l(i.getUTCMinutes())}`
+}
+function St(t) {
+    let i = t >>> 0;
+    return () => {
+        i = i + 1831565813 >>> 0;
+        let l = i;
+        return l = Math.imul(l ^ l >>> 15, l | 1),
+        l ^= l + Math.imul(l ^ l >>> 7, l | 61),
+        ((l ^ l >>> 14) >>> 0) / 4294967296
+    }
+}
+function Yt(t, i) {
+    let {textWidth: l, pennants: a, teaCup: c} = i
+      , s = document.createElement("canvas");
+    s.width = 1080,
+    s.height = 1350;
+    let e = s.getContext("2d")
+      , f = kt(t.rank)
+      , h = st[f]
+      , p = St(t.rank * 7919 + Number(t.month.replace("-", "")))
+      , g = (y, k, w) => {
+        e.font = `${y} ${k}px ${w}`
+    }
+      , r = (y, k, w, $, G, Gt=.5) => {
+        let W = w;
+        for (g($, W, G); l(e, y) > k && W > w * Gt; )
+            W -= 2,
+            g($, W, G);
+        return W
+    }
+      , d = (y, k, w, $) => {
+        e.textAlign = $.align || "center",
+        e.textBaseline = "alphabetic",
+        e.lineJoin = "round",
+        $.shadow && (e.fillStyle = $.shadow,
+        e.fillText(y, k + $.sx, w + $.sy)),
+        $.stroke && (e.strokeStyle = $.stroke,
+        e.lineWidth = $.lw,
+        e.strokeText(y, k, w)),
+        e.fillStyle = $.fill,
+        e.fillText(y, k, w)
+    }
+    ;
+    ae(e, p, f);
+    let o = 940
+      , n = 1262
+      , m = (1080 - o) / 2
+      , u = 34
+      , C = [-.014, .009, -.006, .012, -.01][t.rank % 5];
+    if (e.save(),
+    e.translate(m + o / 2, u + n / 2),
+    e.rotate(C),
+    e.translate(-o / 2, -n / 2),
+    e.save(),
+    e.shadowColor = "rgba(0,0,0,.6)",
+    e.shadowBlur = 34,
+    e.shadowOffsetY = 16,
+    e.fillStyle = Ft,
+    e.fillRect(0, 0, o, n),
+    e.restore(),
+    re(e, o, n, p),
+    h.rim) {
+        let y = e.createLinearGradient(0, 0, o, n);
+        h.rim.forEach( (k, w) => y.addColorStop(w / (h.rim.length - 1), k)),
+        e.strokeStyle = y,
+        e.lineWidth = 16,
+        e.strokeRect(20, 20, o - 40, n - 40),
+        e.strokeStyle = "rgba(0,0,0,.35)",
+        e.lineWidth = 2,
+        e.strokeRect(30, 30, o - 60, n - 60)
+    } else
+        e.strokeStyle = A,
+        e.lineWidth = 7,
+        e.strokeRect(22, 22, o - 44, n - 44),
+        e.lineWidth = 2,
+        e.strokeRect(33, 33, o - 66, n - 66);
+    a(e, 40, 40, o - 80, 30);
+    let[E,R] = t.month.split("-")
+      , D = b(String(t.rank).padStart(3, "0"));
+    g(600, 26, x.head),
+    e.textAlign = "left",
+    e.fillStyle = "rgba(28,23,18,.8)",
+    e.fillText(`হুলিয়া নং ${b(E)}/${b(R)}/${D}`, 52, 106),
+    g(800, 25, x.head);
+    let S = "জরুরি বিজ্ঞপ্তি"
+      , F = l(e, S) + 26;
+    e.strokeStyle = P,
+    e.lineWidth = 3,
+    e.strokeRect(o - 52 - F, 80, F, 36),
+    e.fillStyle = P,
+    e.textAlign = "center",
+    e.fillText(S, o - 52 - F / 2, 107);
+    let vt = r("মোস্ট ওয়ান্টেড", o - 110, 178, 800, x.head)
+      , X = document.createElement("canvas")
+      , L = X.getContext("2d");
+    X.width = o,
+    X.height = 230,
+    L.font = e.font,
+    L.textAlign = "center",
+    L.lineJoin = "round",
+    L.fillStyle = "rgba(28,23,18,.22)",
+    L.fillText("মোস্ট ওয়ান্টেড", o / 2 + 6, 187),
+    L.strokeStyle = A,
+    L.lineWidth = vt * .05,
+    L.strokeText("মোস্ট ওয়ান্টেড", o / 2, 180),
+    L.fillStyle = P,
+    L.fillText("মোস্ট ওয়ান্টেড", o / 2, 180),
+    Mt(L, o, 230, p, 700, 1.6),
+    e.drawImage(X, 0, 74);
+    let ct = `${tt(t.month)}  ·  লাখো চালকের সেরা ৫০`;
+    e.fillStyle = h.band || A,
+    e.fillRect(36, 280, o - 72, 60),
+    g(700, r(ct, o - 120, 38, 700, x.head), x.head),
+    e.fillStyle = h.bandInk || "#fff",
+    e.textAlign = "center",
+    e.fillText(ct, o / 2, 323);
+    let M = 150
+      , v = 372
+      , N = o - 300
+      , B = 366
+      , Y = v + B - 34;
+    e.save(),
+    e.shadowColor = "rgba(0,0,0,.35)",
+    e.shadowBlur = 12,
+    e.shadowOffsetY = 5,
+    e.fillStyle = "#fbf8f0",
+    e.fillRect(M - 14, v - 14, N + 28, B + 28),
+    e.restore(),
+    e.save(),
+    e.beginPath(),
+    e.rect(M, v, N, B),
+    e.clip();
+    let it = e.createLinearGradient(0, v, 0, v + B);
+    it.addColorStop(0, "#a7b3bb"),
+    it.addColorStop(1, "#7f8c95"),
+    e.fillStyle = it,
+    e.fillRect(M, v, N, B);
+    for (let y = 0, k = Y; k > v; y++,
+    k -= 22) {
+        let w = y % 4 === 0;
+        e.fillStyle = w ? "rgba(20,24,28,.55)" : "rgba(20,24,28,.25)",
+        e.fillRect(M, k - (w ? 1.5 : .75), N, w ? 3 : 1.5),
+        w && y && (g(400, 22, x.mono),
+        e.fillStyle = "rgba(20,24,28,.7)",
+        e.textAlign = "left",
+        e.fillText(`${3 + y / 4}'`, M + 10, k - 6),
+        e.textAlign = "right",
+        e.fillText(`${3 + y / 4}'`, M + N - 10, k - 6))
+    }
+    e.fillStyle = "#5d676e",
+    e.fillRect(M, Y, N, v + B - Y);
+    let lt = 2.3
+      , Tt = M + 190
+      , At = Y - K.ground * lt;
+    i.rickshaw && e.drawImage(i.rickshaw, Tt, At, K.w * lt, K.h * lt);
+    let z = 214
+      , H = 80
+      , Ct = M + 12
+      , Rt = Y - H + 24;
+    e.save(),
+    e.translate(Ct + z / 2, Rt + H / 2),
+    e.rotate(-.06),
+    e.fillStyle = "#17191b",
+    e.fillRect(-z / 2, -H / 2, z, H),
+    e.strokeStyle = "rgba(255,255,255,.55)",
+    e.lineWidth = 3,
+    e.strokeRect(-z / 2 + 7, -H / 2 + 7, z - 14, H - 14),
+    g(700, 22, x.head),
+    e.fillStyle = "rgba(255,255,255,.9)",
+    e.textAlign = "center",
+    e.fillText("বাপের রাস্তা থানা", 0, -7),
+    g(800, 25, x.disp),
+    e.fillText(`নং ${D}  ·  ${b(R)}/${b(String(E).slice(2))}`, 0, 27),
+    e.restore();
+    let ft = Ut(t.at);
+    ft && (g(400, 24, x.mono),
+    e.textAlign = "right",
+    e.shadowColor = "rgba(255,120,20,.8)",
+    e.shadowBlur = 8,
+    e.fillStyle = "#ff9a2e",
+    e.fillText(ft, M + N - 14, v + B - 9),
+    e.shadowBlur = 0),
+    e.restore(),
+    h.medal && oe(e, M + 10, v + 52, 62, h.medal, h.word || [b(t.rank)], x.disp),
+    t.rank === 1 ? xt(e, M + N - 74, v + 46, .14, ["প্রমাণিত", "রাস্তা আসলেই তার বাপের"], P, p, x.hind, l, .8) : xt(e, M + N - 34, v + 58, .24, ["দাগী"], P, p, x.hind, l),
+    g(400, 25, x.head),
+    e.fillStyle = "rgba(28,23,18,.75)",
+    e.textAlign = "center",
+    e.fillText("সর্বশেষ দেখা গেছে: বাপের রাস্তায়", o / 2, v + B + 42);
+    let U = `${b(t.rank)} নম্বর দাগী আসামি`
+      , at = `${b(t.rank)} নম্বর `
+      , rt = r(U, o - 120, 104, 800, x.disp);
+    g(800, rt, x.disp);
+    let Lt = l(e, U)
+      , It = l(e, at)
+      , j = o / 2 - Lt / 2
+      , O = 902;
+    if (e.textAlign = "left",
+    e.lineJoin = "round",
+    e.fillStyle = "rgba(28,23,18,.18)",
+    e.fillText(U, j + 4, O + 5),
+    f === "gold") {
+        let y = e.createLinearGradient(0, O - rt, 0, O);
+        y.addColorStop(0, "#fff3b0"),
+        y.addColorStop(.5, "#e2b33c"),
+        y.addColorStop(1, "#9a6a12"),
+        e.strokeStyle = A,
+        e.lineWidth = rt * .08,
+        e.strokeText(U, j, O),
+        e.fillStyle = y,
+        e.fillText(U, j, O)
+    } else
+        e.fillStyle = P,
+        e.fillText(at, j, O),
+        e.fillStyle = A,
+        e.fillText(U.slice(at.length), j + It, O);
+    let dt = t.name || "অজ্ঞাতনামা চালক";
+    g(700, r(dt, o - 200, 64, 700, x.hind), x.hind),
+    e.fillStyle = A,
+    e.textAlign = "center",
+    e.fillText(dt, o / 2, 970);
+    let ht = `ওরফে ${t.alias}`
+      , Pt = r(ht, o - 240, 50, 400, x.paint);
+    d(ht, o / 2, 1026, {
+        fill: P,
+        stroke: "#fff7e3",
+        lw: Pt * .12
+    });
+    let Et = [["জাতীয় ক্ষতি", q(t.loss), .38], ["মামলা", `${b(t.crashes)}টি`, .26], ["পলাতক", Ht(t.secs), .36]]
+      , pt = 16
+      , Nt = o - 120 - pt * 2
+      , ot = 1050
+      , Dt = 88
+      , _ = 60;
+    Et.forEach( ([y,k,w], $) => {
+        let G = Nt * w;
+        e.strokeStyle = A,
+        e.lineWidth = 2.5,
+        e.strokeRect(_, ot, G, Dt),
+        g(600, 24, x.head),
+        e.fillStyle = "rgba(28,23,18,.7)",
+        e.textAlign = "center",
+        e.fillText(y, _ + G / 2, ot + 29),
+        g(800, r(k, G - 28, 40, 800, x.disp), x.disp),
+        e.fillStyle = $ ? A : P,
+        e.fillText(k, _ + G / 2, ot + 72),
+        _ += G + pt
+    }
+    );
+    let nt = `ধরিয়ে দিতে পারলে নগদ পুরস্কার: ${wt(t.rank)}`;
+    g(700, r(nt, o - 200, 32, 700, x.head), x.head);
+    let Bt = l(e, nt)
+      , gt = o / 2 - Bt / 2 - 16;
+    return c(e, gt, 1172, 42, "#fff8e8", "#8a4a1c", A),
+    e.fillStyle = A,
+    e.textAlign = "left",
+    e.fillText(nt, gt + 32, 1186),
+    e.restore(),
+    g(400, 24, x.head),
+    e.fillStyle = "rgba(255,245,220,.55)",
+    e.textAlign = "center",
+    e.fillText(`যাচাই: baperrasta.com/?hall=${t.month}   ·   বাপের রাস্তা   ·   Omar Faruqe Riyad`, 1080 / 2, 1332),
+    s
+}
+var zt = {
+    gold: {
+        field: ["#2c1d05", "#0e0903"],
+        rim: yt,
+        text: ["#fff6c2", "#f5c842", "#c48a14"],
+        line: "#4a0808",
+        foot: "#7a0d12",
+        footInk: "#ffe27a"
+    },
+    silver: {
+        field: ["#22303d", "#0b1118"],
+        rim: st.silver.rim,
+        text: ["#ffffff", "#dfe5ea", "#9aa6b0"],
+        line: "#0b1520",
+        foot: "#2a3641",
+        footInk: "#ffffff"
+    },
+    bronze: {
+        field: ["#331d0c", "#120a04"],
+        rim: st.bronze.rim,
+        text: ["#ffe6cc", "#eaa66a", "#b0662a"],
+        line: "#2a0f04",
+        foot: "#4c2510",
+        footInk: "#ffe6cc"
+    }
+};
+function jt(t, i, l, a) {
+    t.beginPath();
+    for (let c = 0; c < 10; c++) {
+        let s = -Math.PI / 2 + c * Math.PI / 5
+          , e = c % 2 ? a * .45 : a;
+        t.lineTo(i + Math.cos(s) * e, l + Math.sin(s) * e)
+    }
+    t.closePath(),
+    t.fill()
+}
+function Wt(t, i, l, a, c) {
+    let s = kt(a.rank)
+      , e = tt(a.month)
+      , f = St(a.rank * 104729 + Number(a.month.replace("-", "")))
+      , h = (r, d, o, n, m, u, C, E, R=400, D) => {
+        let S = m
+          , F = () => {
+            t.font = `${R} ${S}px ${E}`
+        }
+        ;
+        for (F(); c.textWidth(t, r) > n && S > 12; )
+            S -= 2,
+            F();
+        t.textAlign = "center",
+        t.textBaseline = "alphabetic",
+        t.lineJoin = "round",
+        D && (t.fillStyle = D,
+        t.strokeStyle = D,
+        t.lineWidth = S / 5,
+        t.strokeText(r, d + S * .05, o + S * .06),
+        t.fillText(r, d + S * .05, o + S * .06)),
+        C && (t.strokeStyle = C,
+        t.lineWidth = S / 8,
+        t.strokeText(r, d, o)),
+        t.fillStyle = u,
+        t.fillText(r, d, o)
+    }
+      , p = (a.again ? "পুরনো পাপী · " : "") + (a.rank <= 3 ? `মোস্ট ওয়ান্টেড ${b(a.rank)} · ${e}` : `মোস্ট ওয়ান্টেড${s === "top10" ? " · শীর্ষ দশ" : ""} · ${e}`)
+      , g = r => {
+        t.fillStyle = r;
+        for (let d = 14; d < i; d += 22)
+            for (let o of [11, l - 11])
+                t.beginPath(),
+                t.arc(d, o, 4.5, 0, 7),
+                t.fill()
+    }
+    ;
+    if (t.save(),
+    a.rank <= 3) {
+        let r = zt[s]
+          , d = (n, m, u, C, E) => {
+            let R = t.createLinearGradient(m, u, C, E);
+            return n.forEach( (D, S) => R.addColorStop(S / (n.length - 1), D)),
+            R
+        }
+        ;
+        t.fillStyle = d(r.rim, 0, 0, i, l),
+        t.fillRect(0, 0, i, l);
+        let o = t.createRadialGradient(i / 2, l * .5, 40, i / 2, l * .5, i * .62);
+        o.addColorStop(0, r.field[0]),
+        o.addColorStop(1, r.field[1]),
+        t.fillStyle = o,
+        t.fillRect(24, 24, i - 48, l - 48),
+        t.globalAlpha = s === "gold" ? .18 : .1,
+        t.fillStyle = r.text[1];
+        for (let n = 0; n < 24; n += 2) {
+            let m = n / 24 * Math.PI * 2
+              , u = (n + 1) / 24 * Math.PI * 2;
+            t.beginPath(),
+            t.moveTo(i / 2, 240),
+            t.lineTo(i / 2 + Math.cos(m) * i, 240 + Math.sin(m) * i),
+            t.lineTo(i / 2 + Math.cos(u) * i, 240 + Math.sin(u) * i),
+            t.closePath(),
+            t.fill()
+        }
+        t.globalAlpha = 1,
+        t.fillStyle = r.text[1];
+        for (let n = 0; n < 9; n++)
+            jt(t, 92 + n * ((i - 184) / 8), 66, n % 2 ? 9 : 13);
+        h(a.alias, i / 2, 300, i - 130, 196, d(r.text, 0, 150, 0, 300), r.line, x.paint, 400, "rgba(0,0,0,.6)"),
+        t.fillStyle = r.text[1],
+        t.fillRect(24, l - 124, i - 48, 6),
+        t.fillStyle = r.foot,
+        t.fillRect(24, l - 118, i - 48, 94),
+        h(p, i / 2, l - 52, i - 110, 52, r.footInk, null, x.head, 800),
+        g(r.text[0])
+    } else {
+        t.fillStyle = "#16120e",
+        t.fillRect(0, 0, i, l);
+        let r = t.createRadialGradient(i / 2, l * .45, 60, i / 2, l * .45, i * .6);
+        r.addColorStop(0, "#f7e9b8"),
+        r.addColorStop(1, "#dcc48a"),
+        t.fillStyle = r,
+        t.fillRect(24, 24, i - 48, l - 48);
+        for (let d = 0; d < 2500; d++)
+            t.fillStyle = `rgba(70,55,30,${f() * .08})`,
+            t.fillRect(24 + f() * (i - 48), 24 + f() * (l - 48), 2, 2);
+        t.strokeStyle = P,
+        t.lineWidth = 6,
+        t.strokeRect(38, 38, i - 76, l - 76),
+        c.pennants(t, 44, 44, i - 88, 44),
+        h(`দাগী আসামি নং ${b(a.rank)}`, i / 2, 236, i - 120, 156, P, "#fff8e0", x.head, 800, "rgba(60,20,10,.22)"),
+        h(`ওরফে ${a.alias}`, i / 2, 340, i - 200, 96, A, null, x.paint, 400),
+        t.fillStyle = A,
+        t.fillRect(24, l - 118, i - 48, 94),
+        h(p, i / 2, l - 52, i - 110, 50, "#ffd23f", null, x.head, 800),
+        g("#f4f1ea")
+    }
+    t.restore()
+}
+var Zt = `
+#dagi { position: absolute; inset: 0; z-index: 16; display: grid; place-items: center; padding: 12px; background: rgba(8, 7, 6, .84); overflow: hidden; }
+#dagi[hidden] { display: none; }
+#dagi .dagi-light { position: absolute; top: 0; bottom: 0; width: 46%; opacity: 0; pointer-events: none; }
+#dagi .dagi-red { left: 0; background: radial-gradient(ellipse at 0% 50%, rgba(255, 34, 44, .6), rgba(255, 34, 44, 0) 70%); }
+#dagi .dagi-blue { right: 0; background: radial-gradient(ellipse at 100% 50%, rgba(36, 104, 255, .6), rgba(36, 104, 255, 0) 70%); }
+#dagi .dagi-wrap { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; width: min(460px, 100%); max-height: 100%; }
+#dagi .dagi-kick { margin: 0; font: 800 26px/1.15 "Anek Bangla", "Hind Siliguri", sans-serif; color: #ffd23f; text-align: center; text-shadow: 0 2px 0 #000; }
+#dagi .dagi-card { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 176px); max-height: calc(100dvh - 176px); aspect-ratio: 4 / 5; border-radius: 3px; box-shadow: 0 16px 40px rgba(0, 0, 0, .65); }
+#dagi .dagi-line { margin: 0; color: #fff; font: 600 17px/1.3 "Anek Bangla", "Hind Siliguri", sans-serif; text-align: center; }
+#dagi .dagi-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#dagi button { min-height: 44px; padding: 0 18px; border-radius: 12px; font: 800 17px "Anek Bangla", "Hind Siliguri", sans-serif; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); color: #fff; }
+#dagi button.dagi-go { border-color: #ffd23f; background: #ffd23f; color: #1c1712; }
+@media (orientation: landscape) and (max-height: 560px) {
+  #dagi .dagi-wrap { grid-template-columns: auto minmax(190px, 280px); grid-template-areas: "card kick" "card line" "card acts"; width: min(760px, 100%); column-gap: 18px; align-items: center; }
+  #dagi .dagi-card { grid-area: card; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  #dagi .dagi-kick { grid-area: kick; align-self: end; } #dagi .dagi-line { grid-area: line; } #dagi .dagi-acts { grid-area: acts; align-self: start; }
+}
+.dagi-dot { position: relative; }
+.dagi-dot::after { content: ''; position: absolute; top: -2px; right: -2px; width: 11px; height: 11px; border-radius: 50%; background: #ff3b45; box-shadow: 0 0 0 2px #1a0b0c; animation: freshDot 1.4s ease-in-out infinite; pointer-events: none; }
+.w-list li.dagi-row { align-items: center; cursor: pointer; }
+.w-list li.dagi-row .w-rank, .w-list li.dagi-row .w-loss { grid-row: span 2; }
+.w-list li.dagi-row:focus-visible { outline: 3px solid var(--led-cyan); outline-offset: -3px; }
+.dagi-switch { min-height: 30px; margin: 4px 0 0; padding: 3px 12px 1px; border: 1.5px solid var(--ink, #1d1814); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.dagi-alias { grid-column: 2; justify-self: start; font: 400 15px/1.25 "Galada", "Hind Siliguri", cursive; color: #b3121b; }`
+  , Jt = `<i class="dagi-light dagi-red" aria-hidden="true"></i><i class="dagi-light dagi-blue" aria-hidden="true"></i>
+<div class="dagi-wrap"><p class="dagi-kick" id="dagiKick"></p><img class="dagi-card" id="dagiImg" alt="" width="1080" height="1350"><p class="dagi-line" id="dagiLine"></p>
+<div class="dagi-acts"><button class="dagi-go" id="dagiShare" type="button">ছবি শেয়ার</button><button id="dagiSave" type="button">ছবি নামান</button><button id="dagiLater" type="button">পরে</button></div></div>`
+  , $t = ["জানুয়ারির", "ফেব্রুয়ারির", "মার্চের", "এপ্রিলের", "মে মাসের", "জুনের", "জুলাইয়ের", "আগস্টের", "সেপ্টেম্বরের", "অক্টোবরের", "নভেম্বরের", "ডিসেম্বরের"]
+  , Z = t => $t[Number(t.slice(5)) - 1]
+  , Kt = ['800 40px "Anek Bangla"', '600 26px "Anek Bangla"', '800 40px "Baloo Da 2"', '700 40px "Hind Siliguri"', '400 40px "Galada"', '400 26px "Share Tech Mono"']
+  , Q = "অজ্ঞাতনামা চালক"
+  , Xt = ["w-gold", "w-silver", "w-bronze"]
+  , _t = 20
+  , Qt = 12 * 36e5
+  , Vt = 3 * 36e5
+  , qt = 1 / 3
+  , te = () => {
+    try {
+        return JSON.parse(localStorage.getItem("baperRasta.dagi")) || {}
+    } catch {
+        return {}
+    }
+}
+  , J = t => {
+    try {
+        localStorage.setItem("baperRasta.dagi", JSON.stringify(t))
+    } catch {}
+}
+  , ee = t => {
+    try {
+        localStorage.setItem("baperRasta.hall", String(t))
+    } catch {}
+}
+  , ie = () => {
+    try {
+        return Number(localStorage.getItem("baperRasta.hall")) || 0
+    } catch {
+        return 0
+    }
+}
+  , et = t => new Date(t + 6 * 36e5)
+  , le = t => {
+    let i = et(t);
+    return new Date(Date.UTC(i.getUTCFullYear(), i.getUTCMonth() - 1, 1)).toISOString().slice(0, 7)
+}
+  , ut = t => $t[et(t).getUTCMonth()];
+async function bt(t) {
+    try {
+        let i = await (await fetch(`api/hall?m=${t}`)).json();
+        return i && i.ok && i.month === t && (i.state !== "out" || Array.isArray(i.rows)) ? i : null
+    } catch {
+        return null
+    }
+}
+var T = (t, i, l) => {
+    let a = document.createElement(t);
+    return i && (a.className = i),
+    l != null && (a.textContent = l),
+    a
+}
+  , I = t => document.getElementById(t)
+  , ce = {
+    box: null,
+    kit: null,
+    cur: null,
+    file: null,
+    url: "",
+    text: "",
+    opener: null,
+    timer: 0,
+    busy: !1,
+    st: null,
+    view: null,
+    lead: null,
+    pend: "",
+    ran: void 0,
+    said: -1,
+    watch: null,
+    async check(t, i=Date.now()) {
+        let[l,a,c,s,e,f,h,p,g,r] = t
+          , d = this.kit = {
+            textWidth: l,
+            pennants: a,
+            teaCup: c,
+            HEALTH: s,
+            ANALYTICS: e,
+            isPublicPage: f,
+            GIFT: h,
+            WANTED: p,
+            FILM: g,
+            repaintFilm: r
+        };
+        if (!I("dagiStyle")) {
+            let u = T("style", "", Zt);
+            u.id = "dagiStyle",
+            document.head.append(u)
+        }
+        let o = le(i)
+          , n = te();
+        if (n.m !== o && (n = {
+            m: o
+        }),
+        !n.rows && !(ie() > i) || n.rows && i - (n.got || 0) > Qt) {
+            let u = await bt(o);
+            u && u.state === "out" ? (n.rows = u.rows,
+            n.got = i) : u && (delete n.rows,
+            ee(i + Vt))
+        }
+        if (n.rows) {
+            for (let u = 0; u < 20 && !p.me; u++)
+                await new Promise(C => setTimeout(C, 250));
+            n.mine = p.me && n.rows.find(u => u.tag === p.me) || null,
+            this.view = {
+                month: o,
+                rows: n.rows
+            }
+        }
+        this.st = n,
+        J(n),
+        n.rows && (this.poster(),
+        this.board(),
+        n.mine && !n.shown && this.queue());
+        let m = (/[?&]hall=(20\d\d-(?:0[1-9]|1[0-2]))(?:&|$)/.exec(location.search) || [])[1];
+        m && this.link(m)
+    },
+    queue() {
+        this.timer || (this.timer = setInterval( () => {
+            if (!this.kit.GIFT.ready() || this.kit.GIFT.cur)
+                return;
+            clearInterval(this.timer),
+            this.timer = 0;
+            let t = this.st;
+            !t.mine || t.shown || (t.shown = 1,
+            J(t),
+            this.show({
+                ...t.mine,
+                month: t.m
+            }, !0))
+        }
+        , 500))
+    },
+    async link(t) {
+        if (!this.view || this.view.month !== t) {
+            let l = await bt(t);
+            if (!l || l.state !== "out")
+                return;
+            this.view = {
+                month: t,
+                rows: l.rows
+            },
+            this.poster()
+        }
+        let i = this.kit.WANTED;
+        i.on && !this.kit.GIFT.cur && (i.open("hall"),
+        i.show("hall"))
+    },
+    poster() {
+        let t = document.querySelector("#wanted .w-tabs")
+          , i = this.kit.WANTED;
+        if (!t || !this.view)
+            return;
+        let l = I("wTabHall");
+        l || (l = T("button"),
+        l.id = "wTabHall",
+        l.type = "button",
+        l.setAttribute("role", "tab"),
+        l.setAttribute("aria-selected", "false"),
+        l.addEventListener("click", () => {
+            i.show("hall"),
+            this.kit.ANALYTICS.event("dagi", {
+                action: "list"
+            })
+        }
+        ),
+        t.append(l),
+        i.tabs = (a, c) => this.tab(a, c),
+        I("wantedOpen").addEventListener("click", () => this.saw("home"))),
+        l.textContent = `${Z(this.view.month)} দাগী`,
+        this.dots()
+    },
+    dots() {
+        var l, a;
+        let t = this.st
+          , i = !!(t && t.rows && this.view && this.view.month === t.m);
+        (l = I("wantedOpen")) == null || l.classList.toggle("dagi-dot", i && !t.home && !t.seen),
+        (a = I("wTabHall")) == null || a.classList.toggle("dagi-dot", i && !t.seen)
+    },
+    saw(t) {
+        let i = this.st;
+        !i || !i.rows || i[t] || (i[t] = 1,
+        J(i),
+        this.dots())
+    },
+    tab(t, i) {
+        var r, d;
+        i && (this.pend = i);
+        let l = t === "hall" && !!this.view
+          , a = this.kit.WANTED
+          , c = I("wList")
+          , s = document.querySelector("#wanted .w-lead");
+        if ((r = I("wTabHall")) == null || r.setAttribute("aria-selected", String(l)),
+        s && (l || this.lead !== null) && (this.lead === null && (this.lead = s.textContent),
+        s.textContent = l ? `${tt(this.view.month)}: লাখো চালকের সেরা ${b(50)}, প্রত্যেকের নামে হুলিয়া জারি। নামে চাপ দিলে তার হুলিয়া।` : this.lead,
+        l || (this.lead = null)),
+        !l)
+            return c.dataset.dagi && (delete c.dataset.dagi,
+            a.board || a.wait(this.pend || "তালিকা আসছে…")),
+            !1;
+        let e = this.view
+          , f = !!a.more.hall
+          , h = e.month + (f ? "+" : "");
+        if (e.month === ((d = this.st) == null ? void 0 : d.m) && this.saw("seen"),
+        I("wName").hidden = !0,
+        c.dataset.dagi !== h) {
+            c.textContent = "";
+            let o = f ? e.rows.length : Math.min(e.rows.length, _t);
+            for (let n of e.rows.slice(0, o)) {
+                let m = !!a.me && n.tag === a.me
+                  , u = T("li", `dagi-row${m ? " me" : ""} ${Xt[n.rank - 1] || (n.rank <= 10 ? "w-ten" : "")}`);
+                u.tabIndex = 0,
+                u.setAttribute("role", "button");
+                let C = T("i", n.rank === 1 ? "w-stamp" : "dagi-alias", `ওরফে ${n.alias}${n.again ? " · পুরনো পাপী" : ""}`);
+                C.translate = !1,
+                u.append(T("b", "w-rank", b(n.rank)), T("span", "w-who" + (n.name ? "" : " anon"), (n.name || Q) + (m ? " (আপনি)" : "")), T("span", "w-loss", q(n.loss)), C);
+                let E = () => this.show({
+                    ...n,
+                    month: e.month
+                }, !1);
+                u.addEventListener("click", E),
+                u.addEventListener("keydown", R => {
+                    (R.key === "Enter" || R.key === " ") && (R.preventDefault(),
+                    E())
+                }
+                ),
+                c.append(u)
+            }
+            if (o < e.rows.length) {
+                let n = T("li", "w-more")
+                  , m = T("button", "", "আরও দেখুন");
+                m.id = "wMore",
+                m.type = "button",
+                m.addEventListener("click", () => a.unfold()),
+                n.append(m),
+                c.append(n)
+            }
+            c.dataset.dagi = h,
+            c.scrollTop = 0
+        }
+        let p = I("wMe")
+          , g = a.me && e.rows.find(o => o.tag === a.me);
+        return p.hidden = !1,
+        p.textContent = g ? `আপনি ${Z(e.month)} ${b(g.rank)} নম্বর দাগী আসামি। নামে চাপ দিলে আপনার হুলিয়া।` : `${ut(Date.now())} সেরা ${b(50)}-এ উঠুন: মাস শেষে আপনার নামেও হুলিয়া জারি হবে।`,
+        g && this.st && e.month === this.st.m && p.append(" ", this.switch()),
+        !0
+    },
+    async board() {
+        let t = this.kit
+          , i = this.st
+          , l = i && i.rows && i.mine;
+        if (!l || i.board === "off") {
+            t.FILM.dagi && (t.FILM.dagi = null,
+            t.repaintFilm());
+            return
+        }
+        if (document.fonts && await Promise.race([Promise.all(['400 120px "Galada"', '800 120px "Anek Bangla"'].map(e => document.fonts.load(e, "দাগী আসামি"))), new Promise(e => setTimeout(e, 3e3))]).catch( () => null),
+        i.board === "off")
+            return;
+        let a = {
+            rank: l.rank,
+            alias: l.alias,
+            again: l.again,
+            month: i.m
+        }
+          , c = I("garage")
+          , s = (e, f, h) => Wt(e, f, h, a, t);
+        t.FILM.dagi = () => c && !c.hidden ? null : s,
+        c && !this.watch && (this.watch = new MutationObserver( () => {
+            t.FILM.dagi && t.repaintFilm()
+        }
+        ),
+        this.watch.observe(c, {
+            attributes: !0,
+            attributeFilter: ["hidden"]
+        })),
+        t.repaintFilm()
+    },
+    switch() {
+        let t = this.st
+          , i = t.board !== "off"
+          , l = T("button", "dagi-switch", i ? "অটোর পেছনের হুলিয়া খুলুন" : "অটোর পেছনে হুলিয়া লাগান");
+        return l.type = "button",
+        l.addEventListener("click", () => {
+            i ? t.board = "off" : delete t.board,
+            J(t),
+            this.board(),
+            this.tab("hall"),
+            this.kit.ANALYTICS.event("dagi", {
+                action: i ? "board_off" : "board_on",
+                value: t.mine.rank
+            })
+        }
+        ),
+        l
+    },
+    news() {
+        let t = this.st
+          , i = this.kit && this.kit.WANTED.runNo;
+        if (!t || !t.rows || !t.rows.length || i === this.ran)
+            return null;
+        this.ran = i;
+        let l = Z(t.m)
+          , a = Date.now();
+        if (!t.told && (t.told = 1,
+        J(t),
+        et(a).getUTCDate() <= 7))
+            return {
+                kind: "breaking",
+                text: t.mine ? `${l} মোস্ট ওয়ান্টেড তালিকা প্রকাশ! পুলিশ বলছে, ${b(t.mine.rank)} নম্বর দাগী আসামি এই মুহূর্তে এই অটোটাই চালাচ্ছেন` : `${l} মোস্ট ওয়ান্টেড তালিকা প্রকাশ: ${b(t.rows.length)} দাগী আসামির নামে হুলিয়া জারি, কারা আছে দেখুন মোস্ট ওয়ান্টেড পোস্টারে`
+            };
+        if (Math.random() >= qt)
+            return null;
+        let c = this.lines(t, a)
+          , s = Math.floor(Math.random() * c.length);
+        return s === this.said && c.length > 1 && (s = (s + 1) % c.length),
+        this.said = s,
+        {
+            kind: "news",
+            text: c[s]
+        }
+    },
+    lines(t, i) {
+        let l = Z(t.m)
+          , [a,c,s] = t.rows
+          , e = p => p.name || Q
+          , f = [];
+        f.push(`${l} ${b(a.rank)} নম্বর দাগী আসামি ${e(a)}, ওরফে ${a.alias}, এখনো পলাতক; ধরিয়ে দিলে পুরস্কার ${wt(a.rank)}`),
+        c && s && f.push(`${c.alias} ${e(c)} আর ${s.alias} ${e(s)} এখনো ধরা পড়েনি; পুলিশ খুঁজছে পাড়ার চায়ের দোকানে`);
+        let h = t.rows.filter(p => p.rank > 3 && p.name);
+        if (h.length) {
+            let p = h[Math.floor(Math.random() * h.length)];
+            f.push(`${p.name}, ওরফে ${p.alias}, সর্বশেষ দেখা গেছে বাপের রাস্তায়; ${l} তার জাতীয় ক্ষতি ${q(p.loss)}`)
+        }
+        return f.push(`${ut(i)} মোস্ট ওয়ান্টেড তালিকা তৈরি হচ্ছে: মাস শেষে সেরা ${b(50)} চালকের নামে জারি হবে হুলিয়া`),
+        t.mine && f.push(`পুলিশ এখনো খুঁজছে ${l} ${b(t.mine.rank)} নম্বর দাগী আসামিকে; সূত্র বলছে, তিনি এই মুহূর্তে এই অটোটাই চালাচ্ছেন`),
+        f
+    },
+    make() {
+        if (this.box)
+            return this.box;
+        let t = T("div");
+        t.id = "dagi",
+        t.hidden = !0,
+        t.dataset.nosnippet = "",
+        t.setAttribute("role", "dialog"),
+        t.setAttribute("aria-modal", "true"),
+        t.setAttribute("aria-labelledby", "dagiKick"),
+        t.innerHTML = Jt;
+        let i = I("gift");
+        return (i ? i.parentNode : document.body).appendChild(t),
+        t.querySelector("#dagiShare").addEventListener("click", () => this.share()),
+        t.querySelector("#dagiSave").addEventListener("click", () => this.save()),
+        t.querySelector("#dagiLater").addEventListener("click", () => this.close("later")),
+        t.addEventListener("keydown", l => {
+            l.key === "Escape" && (l.preventDefault(),
+            this.close("later"))
+        }
+        ),
+        this.box = t,
+        t
+    },
+    async show(t, i) {
+        if (!this.busy) {
+            this.busy = !0;
+            try {
+                let l = this.kit
+                  , a = !!l.WANTED.me && t.tag === l.WANTED.me
+                  , c = Z(t.month);
+                document.fonts && await Promise.race([Promise.all(Kt.map(r => document.fonts.load(r, "দাগী আসামি 26"))), new Promise(r => setTimeout(r, 3e3))]).catch( () => null),
+                l.rickshaw = await se();
+                let s = await new Promise(r => Yt(t, l).toBlob(r, "image/jpeg", .9));
+                if (!s)
+                    return;
+                let e = this.make()
+                  , f = r => e.querySelector(r);
+                this.cur = t,
+                this.file = new File([s],`baper-rasta-dagi-${t.month}-${t.rank}.jpg`,{
+                    type: "image/jpeg"
+                }),
+                this.url && URL.revokeObjectURL(this.url),
+                this.url = URL.createObjectURL(s);
+                let h = l.isPublicPage() ? `${location.origin}/?hall=${t.month}` : "";
+                this.text = `মোস্ট ওয়ান্টেড, ${tt(t.month)}: ` + (a ? `আমি ${b(t.rank)} নম্বর দাগী আসামি` : `${b(t.rank)} নম্বর দাগী আসামি ${t.name || Q}`) + `, ওরফে ${t.alias}। জাতীয় ক্ষতি ${q(t.loss)}।` + (h ? ` ধরিয়ে দিন: ${h}` : "");
+                let p = f("#dagiImg");
+                p.src = this.url,
+                p.alt = `${b(t.rank)} নম্বর দাগী আসামি, ${t.name || Q}`,
+                f("#dagiKick").textContent = i ? "হুলিয়া জারি হয়েছে!" : a ? "আপনার হুলিয়া" : "হুলিয়া";
+                let g = a && this.st && t.month === this.st.m && this.st.board !== "off";
+                if (f("#dagiLine").textContent = a ? `${c} মোস্ট ওয়ান্টেড তালিকায় আপনি ${b(t.rank)} নম্বরে` + (g ? `। ${mt[et(Date.now()).getUTCMonth()]} জুড়ে অটোর পেছনে থাকবে আপনার হুলিয়া।` : "") : `${c} মোস্ট ওয়ান্টেড তালিকায় ${b(t.rank)} নম্বরে`,
+                f("#dagiShare").textContent = "ছবি শেয়ার",
+                f("#dagiSave").textContent = "ছবি নামান",
+                f("#dagiLater").textContent = i ? "পরে" : "বন্ধ করুন",
+                this.opener = document.activeElement,
+                e.hidden = !1,
+                f("#dagiShare").focus({
+                    preventScroll: !0
+                }),
+                !matchMedia("(prefers-reduced-motion: reduce)").matches && (p.animate([{
+                    transform: "translateY(-36px) scale(1.3) rotate(-7deg)",
+                    opacity: 0
+                }, {
+                    transform: "scale(.96) rotate(1.4deg)",
+                    opacity: 1,
+                    offset: .62
+                }, {
+                    transform: "none",
+                    opacity: 1
+                }], {
+                    duration: 460,
+                    easing: "cubic-bezier(.2,.9,.3,1.15)"
+                }),
+                f(".dagi-wrap").animate([{
+                    transform: "none"
+                }, {
+                    transform: "translateX(-5px)"
+                }, {
+                    transform: "translateX(4px)"
+                }, {
+                    transform: "translateX(-2px)"
+                }, {
+                    transform: "none"
+                }], {
+                    duration: 220,
+                    delay: 470
+                }),
+                i))
+                    for (let[r,d] of [[".dagi-red", 0], [".dagi-blue", 300]])
+                        f(r).animate([{
+                            opacity: 0
+                        }, {
+                            opacity: 1
+                        }, {
+                            opacity: 0
+                        }], {
+                            duration: 600,
+                            delay: d,
+                            iterations: 4,
+                            easing: "ease-in-out"
+                        });
+                l.ANALYTICS.event("dagi", {
+                    action: i ? "shown" : a ? "open" : "other",
+                    value: t.rank
+                })
+            } finally {
+                this.busy = !1
+            }
+        }
+    },
+    async share() {
+        let t = this.kit
+          , i = [this.file]
+          , l = this.box.querySelector("#dagiShare");
+        if (navigator.canShare && navigator.share && navigator.canShare({
+            files: i
+        }))
+            try {
+                await navigator.share({
+                    files: i,
+                    title: "বাপের রাস্তা",
+                    text: this.text
+                }),
+                t.ANALYTICS.event("dagi", {
+                    action: "share",
+                    value: this.cur.rank
+                });
+                return
+            } catch (a) {
+                if (a && a.name === "AbortError")
+                    return
+            }
+        t.HEALTH.blocked(i, this.text, a => {
+            l.textContent = a,
+            setTimeout( () => {
+                l.textContent = "ছবি শেয়ার"
+            }
+            , 2500)
+        }
+        ) || this.save()
+    },
+    save() {
+        let t = T("a")
+          , i = this.box.querySelector("#dagiSave");
+        t.href = this.url,
+        t.download = this.file.name,
+        document.body.appendChild(t),
+        t.click(),
+        t.remove(),
+        i.textContent = "নামানো হলো",
+        setTimeout( () => {
+            i.textContent = "ছবি নামান"
+        }
+        , 2500),
+        this.kit.ANALYTICS.event("dagi", {
+            action: "save",
+            value: this.cur.rank
+        })
+    },
+    close(t) {
+        !this.box || this.box.hidden || (this.box.hidden = !0,
+        this.kit.ANALYTICS.event("dagi", {
+            action: t || "close",
+            value: this.cur.rank
+        }),
+        this.opener && this.opener.focus && document.contains(this.opener) && this.opener.focus({
+            preventScroll: !0
+        }))
+    }
+};
+function ae(t, i, l) {
+    let a = t.createLinearGradient(0, 0, 0, 1350);
+    a.addColorStop(0, "#34302b"),
+    a.addColorStop(1, "#221f1b"),
+    t.fillStyle = a,
+    t.fillRect(0, 0, 1080, 1350);
+    for (let[s,e,f,h,p,g] of [[-40, 120, 230, 330, "#8f2b2b", -.08], [880, 60, 240, 300, "#a64a7a", .06], [900, 900, 220, 380, "#b89a35", -.05], [-30, 980, 200, 300, "#2f6f73", .07]]) {
+        t.save(),
+        t.translate(s + f / 2, e + h / 2),
+        t.rotate(g),
+        t.globalAlpha = .55,
+        t.fillStyle = p,
+        t.beginPath(),
+        t.moveTo(-f / 2, -h / 2);
+        for (let r = 0; r <= 12; r++)
+            t.lineTo(-f / 2 + f * r / 12, -h / 2 + (i() - .5) * 18);
+        for (let r = 0; r <= 12; r++)
+            t.lineTo(f / 2 + (i() - .5) * 18, -h / 2 + h * r / 12);
+        t.lineTo(-f / 2, h / 2),
+        t.closePath(),
+        t.fill(),
+        t.globalAlpha = .25,
+        t.fillStyle = "#fff";
+        for (let r = 0; r < 5; r++)
+            t.fillRect(-f / 2 + 20, -h / 2 + 40 + r * 46, f * (.4 + i() * .5), 14);
+        t.restore()
+    }
+    for (let s = 0; s < 5e3; s++)
+        t.fillStyle = `rgba(${i() < .5 ? "0,0,0" : "255,240,210"},${i() * .07})`,
+        t.fillRect(i() * 1080, i() * 1350, 2, 2);
+    for (let s = 0; s < 26; s++) {
+        let e = i() * 1080;
+        t.fillStyle = "rgba(0,0,0,.08)",
+        t.fillRect(e, 0, 2 + i() * 5, 1350 * (.3 + i() * .7))
+    }
+    if (l === "gold") {
+        let s = t.createRadialGradient(540, 567, 60, 540, 567, 810);
+        s.addColorStop(0, "rgba(255,214,110,.5)"),
+        s.addColorStop(1, "rgba(255,214,110,0)"),
+        t.fillStyle = s,
+        t.fillRect(0, 0, 1080, 1350)
+    }
+    let c = t.createRadialGradient(1080 / 2, 1350 / 2, 1080 * .35, 1080 / 2, 1350 / 2, 1080 * .95);
+    c.addColorStop(0, "rgba(0,0,0,0)"),
+    c.addColorStop(1, "rgba(0,0,0,.55)"),
+    t.fillStyle = c,
+    t.fillRect(0, 0, 1080, 1350)
+}
+function re(t, i, l, a) {
+    let c = t.createRadialGradient(i / 2, l * .45, i * .2, i / 2, l / 2, i * .85);
+    c.addColorStop(0, "#f4ead1"),
+    c.addColorStop(1, "#ddcca4"),
+    t.fillStyle = c,
+    t.fillRect(0, 0, i, l);
+    for (let s = 0; s < 9e3; s++)
+        t.fillStyle = `rgba(70,55,30,${a() * .06})`,
+        t.fillRect(a() * i, a() * l, 2, 2);
+    for (let s = 0; s < 7; s++) {
+        let e = a() * i
+          , f = a() * l
+          , h = 20 + a() * 70
+          , p = t.createRadialGradient(e, f, 0, e, f, h);
+        p.addColorStop(0, "rgba(150,110,50,.10)"),
+        p.addColorStop(1, "rgba(150,110,50,0)"),
+        t.fillStyle = p,
+        t.fillRect(e - h, f - h, h * 2, h * 2)
+    }
+    t.fillStyle = "rgba(80,60,30,.10)",
+    t.fillRect(0, l / 2 - 2, i, 2),
+    t.fillStyle = "rgba(255,255,255,.35)",
+    t.fillRect(0, l / 2, i, 2),
+    t.fillStyle = "rgba(80,60,30,.07)",
+    t.fillRect(i / 2 - 2, 0, 2, l),
+    t.fillStyle = "rgba(255,255,255,.25)",
+    t.fillRect(i / 2, 0, 2, l);
+    for (let[s,e,f] of [[40, -6, -.6], [i - 40, -6, .6]])
+        t.save(),
+        t.translate(s, e),
+        t.rotate(f),
+        t.fillStyle = "rgba(236,226,196,.75)",
+        t.fillRect(-60, -18, 120, 40),
+        t.fillStyle = "rgba(255,255,255,.18)",
+        t.fillRect(-60, -18, 120, 8),
+        t.restore()
+}
+function oe(t, i, l, a, [c,s,e], f, h) {
+    t.save(),
+    t.translate(i, l);
+    for (let[r,d] of [[-.45, "#c3161c"], [.45, "#1d4fa0"]])
+        t.fillStyle = d,
+        t.beginPath(),
+        t.moveTo(r * a - a * .28, a * .4),
+        t.lineTo(r * a + a * .28, a * .4),
+        t.lineTo(r * a + a * .3, a * 1.55),
+        t.lineTo(r * a, a * 1.3),
+        t.lineTo(r * a - a * .3, a * 1.55),
+        t.closePath(),
+        t.fill();
+    let p = t.createLinearGradient(-a, -a, a, a);
+    p.addColorStop(0, c),
+    p.addColorStop(.55, s),
+    p.addColorStop(1, e),
+    t.shadowColor = "rgba(0,0,0,.4)",
+    t.shadowBlur = 10,
+    t.shadowOffsetY = 4,
+    t.fillStyle = p,
+    t.beginPath();
+    for (let r = 0; r < 32; r++) {
+        let d = r / 32 * Math.PI * 2
+          , o = r % 2 ? a : a * .9;
+        t.lineTo(Math.cos(d) * o, Math.sin(d) * o)
+    }
+    t.closePath(),
+    t.fill(),
+    t.shadowBlur = 0,
+    t.shadowOffsetY = 0,
+    t.strokeStyle = "rgba(0,0,0,.35)",
+    t.lineWidth = 3,
+    t.beginPath(),
+    t.arc(0, 0, a * .72, 0, Math.PI * 2),
+    t.stroke(),
+    t.textAlign = "center";
+    let g = (r, d, o) => {
+        t.font = `800 ${d}px ${h}`,
+        t.fillStyle = "rgba(0,0,0,.55)",
+        t.fillText(r, 2, o + 2),
+        t.fillStyle = "#fffdf3",
+        t.fillText(r, 0, o)
+    }
+    ;
+    f.length === 1 ? g(f[0], Math.round(a * 1.15), a * .42) : (g(f[0], Math.round(a * .46), -a * .06),
+    g(f[1], Math.round(a * .5), a * .44)),
+    t.restore()
+}
+function xt(t, i, l, a, c, s, e, f, h, p=1) {
+    let g = c.length === 1
+      , r = document.createElement("canvas")
+      , d = r.getContext("2d")
+      , o = g ? [112] : [56, 34];
+    d.font = `700 ${o[0]}px ${f}`;
+    let n = h(d, c[0]);
+    g || (d.font = `700 ${o[1]}px ${f}`,
+    n = Math.max(n, h(d, c[1])));
+    let m = Math.ceil(n + 70)
+      , u = g ? 150 : 140;
+    r.width = m,
+    r.height = u,
+    d.strokeStyle = s,
+    d.fillStyle = s,
+    d.lineWidth = 7,
+    d.strokeRect(6, 6, m - 12, u - 12),
+    d.lineWidth = 2.5,
+    d.strokeRect(17, 17, m - 34, u - 34),
+    d.textAlign = "center",
+    d.textBaseline = "alphabetic",
+    g ? (d.font = `700 ${o[0]}px ${f}`,
+    d.fillText(c[0], m / 2, u / 2 + 38)) : (d.font = `700 ${o[0]}px ${f}`,
+    d.fillText(c[0], m / 2, 74),
+    d.font = `700 ${o[1]}px ${f}`,
+    d.fillText(c[1], m / 2, 112)),
+    Mt(d, m, u, e, g ? 900 : 650, 2.2),
+    t.save(),
+    t.translate(i, l),
+    t.rotate(a),
+    t.scale(p, p),
+    t.globalAlpha = .86,
+    t.globalCompositeOperation = "multiply",
+    t.drawImage(r, -m / 2, -u / 2),
+    t.restore()
+}
+function Mt(t, i, l, a, c, s) {
+    t.save(),
+    t.globalCompositeOperation = "destination-out";
+    for (let e = 0; e < c; e++)
+        t.fillStyle = `rgba(0,0,0,${.3 + a() * .7})`,
+        t.beginPath(),
+        t.arc(a() * i, a() * l, .6 + a() * s, 0, Math.PI * 2),
+        t.fill();
+    for (let e = 0; e < 6; e++)
+        t.fillStyle = "rgba(0,0,0,.3)",
+        t.fillRect(a() * i, a() * l, 30 + a() * 60, 2 + a() * 4);
+    t.restore()
+}
+var ne = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 118">
+<defs><linearGradient id="rkH0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff58b4"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="46" cy="88" r="24" stroke="#141414" stroke-width="5"/><circle cx="46" cy="88" r="20.6" stroke="#9aa0a6" stroke-width="1.4"/><path d="M26.0 88.0L66.0 88.0M28.7 78.0L63.3 98.0M36.0 70.7L56.0 105.3M46.0 68.0L46.0 108.0M56.0 70.7L36.0 105.3M63.3 78.0L28.7 98.0" stroke="#c9ced3" stroke-width=".9"/>
+<circle cx="130" cy="93" r="19" stroke="#141414" stroke-width="4.4"/><circle cx="130" cy="93" r="16" stroke="#9aa0a6" stroke-width="1.3"/><path d="M114.5 93.0L145.5 93.0M116.6 85.3L143.4 100.7M122.2 79.6L137.8 106.4M130.0 77.5L130.0 108.5M137.7 79.6L122.3 106.4M143.4 85.3L116.6 100.7" stroke="#c9ced3" stroke-width=".9"/>
+<circle cx="46" cy="88" r="13.5" stroke="#2ee6ff" stroke-width="1.5" stroke-dasharray="2.4 3.6"/><circle cx="130" cy="93" r="10" stroke="#ff3fa4" stroke-width="1.5" stroke-dasharray="2.2 3.2"/>
+<path d="M19.4 79.4A28 28 0 0 1 72.6 79.4" stroke="#e0242b" stroke-width="3.2"/><path d="M111.2 79.8A23 23 0 0 1 149.9 81.5" stroke="#e0242b" stroke-width="3.2"/>
+<path d="M46 88 66 77h42l16-27" stroke="#1f8a4c" stroke-width="4.6"/><path d="M130 93 123 42" stroke="#1f8a4c" stroke-width="4.2"/><path d="M100 58l1 19" stroke="#1f8a4c" stroke-width="3.2"/>
+<path d="M103 78.5l11 2.5" stroke="#3a3f45" stroke-width="3"/></g>
+<circle cx="46" cy="88" r="7" fill="#3a3f45" stroke="#141414" stroke-width="1"/><circle cx="46" cy="88" r="3" fill="#c9ced3"/><circle cx="130" cy="93" r="3.6" fill="#c9ced3"/>
+<rect x="61" y="73" width="31" height="15" rx="2.6" fill="#23272c" stroke="#0b0b0b" stroke-width="1"/><rect x="65" y="71" width="5" height="2.6" fill="#e0242b"/><rect x="83" y="71" width="5" height="2.6" fill="#2e7bff"/>
+<path d="M78.6 74.6 73.4 81.4h3.4l-1.8 5 6.4-7.8h-3.6l1.8-4.6z" fill="#ffcb1f"/><circle cx="88.5" cy="84" r="1.2" fill="#4dff95"/>
+<rect x="20" y="58" width="56" height="17" rx="3" fill="#ae2941" stroke="#ffcb1f" stroke-width="1.7"/>
+<g fill="#ffcb1f"><circle cx="31" cy="66.5" r="3.3"/><circle cx="48" cy="66.5" r="3.3"/><circle cx="65" cy="66.5" r="3.3"/></g><g fill="#ff3fa4"><circle cx="31" cy="66.5" r="1.5"/><circle cx="48" cy="66.5" r="1.5"/><circle cx="65" cy="66.5" r="1.5"/></g>
+<g fill="#2ee6ff"><path d="m39.5 64 2.5 2.5-2.5 2.5-2.5-2.5z"/><path d="m56.5 64 2.5 2.5-2.5 2.5-2.5-2.5z"/></g>
+<rect x="23" y="51.5" width="46" height="7.5" rx="3.4" fill="#e0242b"/><rect x="26" y="53" width="38" height="1.6" rx=".8" fill="#ff8a8f"/>
+<path d="M21 59 17 36C15 14 44 3 68 7c12 2 20 8 18 15L72 57Z" fill="url(#rkH0)" stroke="#ffcb1f" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M27 54 24 37C23 20 46 11 66 14c8 1.5 12 5 11 9L66 52Z" fill="#ffd9ec" opacity=".92"/>
+<path d="M68 54 24.5 45M68 54 28 22M68 54 47 11.8M68 54 68.5 14.5" stroke="#c2185b" stroke-width="1.1" opacity=".5" fill="none"/>
+<g transform="translate(46 33)"><g fill="#1f8a4c"><path d="M7 8q6 1.5 8 8-6.5-1-8-8z"/><path d="M-7 8q-6 1.5-8 8 6.5-1 8-8z"/></g><g fill="#e0247a"><circle cy="-7.2" r="4.4"/><circle cx="6.8" cy="-2.2" r="4.4"/><circle cx="4.2" cy="5.8" r="4.4"/><circle cx="-4.2" cy="5.8" r="4.4"/><circle cx="-6.8" cy="-2.2" r="4.4"/></g><circle r="3.5" fill="#ffcb1f"/></g>
+<path d="M84.9 24.8 82.1 31.8 89.5 30.7Z" fill="#ffcb1f"/><path d="M81.8 32.5 79 39.5 86.4 38.4Z" fill="#2ee6ff"/><path d="M78.7 40.2 75.9 47.2 83.3 46.1Z" fill="#ff3fa4"/><path d="M75.6 47.9 72.8 54.9 80.2 53.8Z" fill="#4dff95"/>
+<g opacity=".3"><circle cx="18.4" cy="52" r="3.6" fill="#ff3fa4"/><circle cx="17.4" cy="44" r="3.6" fill="#2ee6ff"/><circle cx="17" cy="36" r="3.6" fill="#ffcb1f"/><circle cx="18" cy="28" r="3.6" fill="#4dff95"/><circle cx="21.5" cy="20.5" r="3.6" fill="#ff3fa4"/><circle cx="27.5" cy="14" r="3.6" fill="#2ee6ff"/><circle cx="35.5" cy="9.6" r="3.6" fill="#ffcb1f"/><circle cx="44.5" cy="6.9" r="3.6" fill="#4dff95"/><circle cx="54" cy="5.7" r="3.6" fill="#ff3fa4"/><circle cx="63.5" cy="6.1" r="3.6" fill="#2ee6ff"/><circle cx="73" cy="7.9" r="3.6" fill="#ffcb1f"/><circle cx="81" cy="11.6" r="3.6" fill="#4dff95"/><circle cx="86" cy="18" r="3.6" fill="#ff3fa4"/><circle cx="25" cy="78" r="3" fill="#ff3fa4"/><circle cx="33" cy="78" r="3" fill="#2ee6ff"/><circle cx="41" cy="78" r="3" fill="#ffcb1f"/><circle cx="49" cy="78" r="3" fill="#4dff95"/><circle cx="57" cy="78" r="3" fill="#ff3fa4"/></g><circle cx="18.4" cy="52" r="1.9" fill="#ff3fa4"/><circle cx="17.4" cy="44" r="1.9" fill="#2ee6ff"/><circle cx="17" cy="36" r="1.9" fill="#ffcb1f"/><circle cx="18" cy="28" r="1.9" fill="#4dff95"/><circle cx="21.5" cy="20.5" r="1.9" fill="#ff3fa4"/><circle cx="27.5" cy="14" r="1.9" fill="#2ee6ff"/><circle cx="35.5" cy="9.6" r="1.9" fill="#ffcb1f"/><circle cx="44.5" cy="6.9" r="1.9" fill="#4dff95"/><circle cx="54" cy="5.7" r="1.9" fill="#ff3fa4"/><circle cx="63.5" cy="6.1" r="1.9" fill="#2ee6ff"/><circle cx="73" cy="7.9" r="1.9" fill="#ffcb1f"/><circle cx="81" cy="11.6" r="1.9" fill="#4dff95"/><circle cx="86" cy="18" r="1.9" fill="#ff3fa4"/><circle cx="25" cy="78" r="1.6" fill="#ff3fa4"/><circle cx="33" cy="78" r="1.6" fill="#2ee6ff"/><circle cx="41" cy="78" r="1.6" fill="#ffcb1f"/><circle cx="49" cy="78" r="1.6" fill="#4dff95"/><circle cx="57" cy="78" r="1.6" fill="#ff3fa4"/>
+<path d="M93 58 107 57" stroke="#1d1814" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M95.5 54 107 55l7 22-9 3-4.5-14Z" fill="#2e6b4f"/><path d="M98 59l10 1M100 65l9.5 1M103 71l9 1M101 55l5 23M105 55.5l6 22" stroke="#bfe6cf" stroke-width=".7" opacity=".55" fill="none"/>
+<ellipse cx="112.5" cy="80" rx="3.6" ry="1.8" fill="#5a3a24"/>
+<path d="M108 37 121 46" stroke="#b9b09a" stroke-width="5.8" stroke-linecap="round"/><path d="M95 57 98 33q7-6 13 1l-3 23Z" fill="#f7f3ea" stroke="#b9b09a" stroke-width=".9" stroke-linejoin="round"/><path d="M108 37 121 46" stroke="#f7f3ea" stroke-width="4.4" stroke-linecap="round"/><circle cx="121.5" cy="46" r="2.3" fill="#8a5a38"/>
+<circle cx="105" cy="24" r="6.6" fill="#8a5a38"/><path d="M98.2 22.5Q105 13.5 111.8 22.5L110.6 25.2H99.4Z" fill="#e0242b"/><path d="M99.2 24l-3.4 7.5 3.6 1.2 1.6-7z" fill="#e0242b"/><path d="M99 27.8l-2 4M100.8 26l-1.4 6" stroke="#fff" stroke-width=".7" opacity=".7"/>
+<path d="M117 44.5 129.5 41.5" stroke="#d6d9dc" stroke-width="3.2" stroke-linecap="round"/>
+<g stroke-width="1.3" stroke-linecap="round"><path d="M128 43l-1.2 7.5" stroke="#ff3fa4"/><path d="M129.6 43v8" stroke="#2ee6ff"/><path d="M131.2 42.6l1.2 7.4" stroke="#ffcb1f"/></g>
+<circle cx="133" cy="56" r="6.5" fill="#fff3c4" opacity=".28"/><circle cx="133" cy="56" r="4.4" fill="#fff3c4" opacity=".5"/><circle cx="133" cy="56" r="2.6" fill="#fffbe6" stroke="#9aa0a6" stroke-width=".8"/>
+</svg>`
+  , K = {
+    w: 160,
+    h: 118,
+    ground: 114.5
+}
+  , V = null;
+function se() {
+    return V || (V = new Promise(t => {
+        let i = new Image
+          , l = URL.createObjectURL(new Blob([ne.replace("<svg ", `<svg width="${K.w * 8}" height="${K.h * 8}" `)],{
+            type: "image/svg+xml"
+        }));
+        i.onload = () => t(i),
+        i.onerror = () => {
+            V = null,
+            t(null)
+        }
+        ,
+        i.src = l
+    }
+    )),
+    V
+}
+export {ce as CARD, K as RICKSHAW, Wt as dagiBoard, Yt as drawDagi, tt as monthName, se as rickshaw};
